@@ -4,7 +4,7 @@ import 'package:graduation/home/view/home_screen.dart';
 import 'package:graduation/shared/apptheme.dart';
 
 void main() {
-   WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -23,12 +23,10 @@ class Graduation extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-        routes: {HomeScreen.routeName : (_) => HomeScreen()},
-        initialRoute: HomeScreen.routeName,
-      theme:Apptheme.lightTheme,
-      home: Scaffold()
+      routes: {HomeScreen.routeName: (_) => HomeScreen()},
+      initialRoute: HomeScreen.routeName,
+      theme: Apptheme.lightTheme,
+      home: Scaffold(),
     );
-     
   }
 }
-

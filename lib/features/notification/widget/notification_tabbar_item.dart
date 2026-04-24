@@ -21,7 +21,7 @@ class _NotificationTabbarItemState extends State<NotificationTabbarItem> {
       ),
       child: Center(
         child: Padding(
-          padding:  EdgeInsets.all(8.0),
+          padding: EdgeInsets.all(8.0),
           child: Text(
             "Notification Category",
             style: TextStyle(

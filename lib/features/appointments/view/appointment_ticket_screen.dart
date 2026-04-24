@@ -5,10 +5,7 @@ import 'package:graduation/shared/apptheme.dart';
 class AppointmentTicketScreen extends StatelessWidget {
   final NextAppointment appointment;
 
-  const AppointmentTicketScreen({
-    super.key,
-    required this.appointment,
-  });
+  const AppointmentTicketScreen({super.key, required this.appointment});
 
   @override
   Widget build(BuildContext context) {
@@ -162,10 +159,7 @@ class AppointmentTicketScreen extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(height: 14),
-                              Divider(
-                                height: 1,
-                                color: Colors.grey.shade300,
-                              ),
+                              Divider(height: 1, color: Colors.grey.shade300),
                               const SizedBox(height: 12),
                               Row(
                                 children: [

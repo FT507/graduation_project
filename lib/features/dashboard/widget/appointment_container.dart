@@ -130,8 +130,10 @@ class _NextAppointmentCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
@@ -235,9 +237,11 @@ class _NextAppointmentCard extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () {
-                  final fromCatalog =
-                      BookableDoctorsCatalog.byId(appointment.doctorCatalogId);
-                  final doctor = fromCatalog ??
+                  final fromCatalog = BookableDoctorsCatalog.byId(
+                    appointment.doctorCatalogId,
+                  );
+                  final doctor =
+                      fromCatalog ??
                       BookableDoctor.fromNextAppointment(appointment);
                   Navigator.push(
                     context,
@@ -249,8 +253,10 @@ class _NextAppointmentCard extends StatelessWidget {
                 style: TextButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: const Color(0xFF1565C0),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 8,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -259,10 +265,7 @@ class _NextAppointmentCard extends StatelessWidget {
                 ),
                 child: const Text(
                   'Details',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                 ),
               ),
             ],

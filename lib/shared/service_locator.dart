@@ -1,2 +1,1 @@
-class ServiceLocator {
-}
+class ServiceLocator {}

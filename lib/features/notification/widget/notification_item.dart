@@ -12,16 +12,16 @@ class NotificationItem extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         border: Border.all(color: Apptheme.border),
-        borderRadius: BorderRadius.circular(16)
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 8 , vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           children: [
             Container(
-            width:50 ,
-             height: 50,
+              width: 50,
+              height: 50,
               decoration: BoxDecoration(
                 color: Color(0xFFD8E1F2),
                 shape: BoxShape.circle,
@@ -31,7 +31,7 @@ class NotificationItem extends StatelessWidget {
                 fit: BoxFit.scaleDown,
               ),
             ),
-            SizedBox( width: 20,),
+            SizedBox(width: 20),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -47,11 +47,11 @@ class NotificationItem extends StatelessWidget {
                       ),
                       maxLines: 1,
                     ),
-                    SizedBox( width: 70,),
+                    SizedBox(width: 70),
                     Row(
                       children: [
                         Text("Duration", style: textTheme.bodySmall),
-                        SizedBox(width: 8,),
+                        SizedBox(width: 8),
                         Container(
                           width: 10,
                           height: 10,

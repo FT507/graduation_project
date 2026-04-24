@@ -35,10 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     height: 42,
                   ),
                   SizedBox(height: 16),
-                  Text(
-                    "Welcome Back",
-                    style: textTheme.titleLarge
-                  ),
+                  Text("Welcome Back", style: textTheme.titleLarge),
                   SizedBox(height: 8),
                   Text(
                     "Signs in to manage your appointemts",
@@ -78,8 +75,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             color: Apptheme.primary,
                             fontSize: 16,
-                            fontWeight: FontWeight.bold
-                          )
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -90,7 +87,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => MainLayout()));
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => MainLayout()),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Apptheme.primary,
@@ -129,9 +129,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: EdgeInsets.only(left: 25),
                     child: Row(
                       children: [
-                        CustomOutlinedButtom(icon: "google",text: "Google"),
+                        CustomOutlinedButtom(icon: "google", text: "Google"),
                         SizedBox(width: 8),
-                        CustomOutlinedButtom(icon: "facebook",text: 'Facebook'),
+                        CustomOutlinedButtom(
+                          icon: "facebook",
+                          text: 'Facebook',
+                        ),
                       ],
                     ),
                   ),
@@ -152,8 +155,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             color: Apptheme.primary,
                             fontSize: 16,
-                            fontWeight: FontWeight.bold
-                          )
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],

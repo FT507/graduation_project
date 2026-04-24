@@ -12,8 +12,9 @@ import 'package:graduation/features/notification/view/notification_screen.dart';
 import 'package:graduation/features/pharma/view/pharama_screen.dart';
 import 'package:graduation/shared/apptheme.dart';
 import 'package:timeago/timeago.dart' as timeago;
+
 class MainDashboard extends StatefulWidget {
-   MainDashboard({super.key});
+  MainDashboard({super.key});
 
   @override
   State<MainDashboard> createState() => _MainDashboardState();
@@ -25,8 +26,10 @@ class _MainDashboardState extends State<MainDashboard> {
     'icon51': ["Prescription Dispensed", "Misr Pharmacy"],
     'icon52': ["Clinical Visit Completed", "Clinical Visit Completed"],
   };
-  DashboardModel dashboardModel =
-      DashboardModel(patientName: "Ahmed", patientImage: "");
+  DashboardModel dashboardModel = DashboardModel(
+    patientName: "Ahmed",
+    patientImage: "",
+  );
   List<RecentQuickServiceEntry> _recentQuickServices = [];
   Timer? _recentSubtitleTimer;
 
@@ -34,12 +37,9 @@ class _MainDashboardState extends State<MainDashboard> {
   void initState() {
     super.initState();
     _loadRecentQuickServices();
-    _recentSubtitleTimer = Timer.periodic(
-      const Duration(minutes: 1),
-      (_) {
-        if (mounted) setState(() {});
-      },
-    );
+    _recentSubtitleTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -173,7 +173,9 @@ class _MainDashboardState extends State<MainDashboard> {
                             name: 'Book Visit1',
                             screen: BookingScreen(),
                             beforeNavigate: () => _recordQuickServiceTap(
-                                'Container1.svg', 'Book Visit1'),
+                              'Container1.svg',
+                              'Book Visit1',
+                            ),
                             afterPop: () {
                               if (mounted) setState(() {});
                             },
@@ -185,7 +187,9 @@ class _MainDashboardState extends State<MainDashboard> {
                             name: 'Lab Results',
                             screen: LabScreen(),
                             beforeNavigate: () => _recordQuickServiceTap(
-                                'Container2.svg', 'Lab Results'),
+                              'Container2.svg',
+                              'Lab Results',
+                            ),
                             afterPop: () {
                               if (mounted) setState(() {});
                             },

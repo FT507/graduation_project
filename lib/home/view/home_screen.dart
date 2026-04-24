@@ -8,7 +8,6 @@ class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
   static const routeName = 'home';
-  
 
   @override
   Widget build(BuildContext context) {
@@ -19,22 +18,23 @@ class HomeScreen extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Apptheme.primary),
         useMaterial3: true,
       ),
-      home:  AlShifaHomeScreen(),
+      home: AlShifaHomeScreen(),
     );
   }
 }
 
 class AlShifaHomeScreen extends StatelessWidget {
-   AlShifaHomeScreen({super.key});
+  AlShifaHomeScreen({super.key});
 
   HomeScreenModel homeScreenModel = HomeScreenModel(
     hosptialname: 'Al-Shifa',
-    phone: "010 0000 0000 ", 
+    phone: "010 0000 0000 ",
     email: 'info@email.com',
     mainLocationName: 'Masr El Gededa',
-    locationDescription: 'Alf-Maskan', 
-    doctorNumbers: 150, 
-    beds: 500);
+    locationDescription: 'Alf-Maskan',
+    doctorNumbers: 150,
+    beds: 500,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -132,9 +132,17 @@ class AlShifaHomeScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildStatItem('Symbol2', 'Emergency', '24 Hours'),
-            _buildStatItem('Symbol3', 'Doctor', '+${homeScreenModel.doctorNumbers} Doctors'),
-            _buildStatItem('Symbol4', 'Capacity', '${homeScreenModel.beds} Beds'),
+            _buildStatItem('Symbol4', 'Emergency', '24 Hours'),
+            _buildStatItem(
+              'Symbol2',
+              'Doctor',
+              '+${homeScreenModel.doctorNumbers} Doctors',
+            ),
+            _buildStatItem(
+              'Symbol3',
+              'Capacity',
+              '${homeScreenModel.beds} Beds',
+            ),
           ],
         ),
       ),
@@ -197,7 +205,8 @@ class AlShifaHomeScreen extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: doctors.length,
               separatorBuilder: (_, __) => const SizedBox(width: 16),
-              itemBuilder: (context, i) => _buildDoctorCard(homeScreenModel.doctors[i]),
+              itemBuilder: (context, i) =>
+                  _buildDoctorCard(homeScreenModel.doctors[i]),
             ),
           ),
           const SizedBox(height: 20),
@@ -310,7 +319,7 @@ class AlShifaHomeScreen extends StatelessWidget {
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children:  [
+                  children: [
                     Text(
                       homeScreenModel.mainLocationName,
                       style: TextStyle(
@@ -359,7 +368,7 @@ class AlShifaHomeScreen extends StatelessWidget {
             child: SvgPicture.asset("assets/svg/Symbol8.svg"),
           ),
           const SizedBox(height: 10),
-           Text(
+          Text(
             'Contact Us', // ← العنوان
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),

@@ -3,7 +3,6 @@ import 'package:graduation/features/dashboard/widget/appointment_container.dart'
 import 'package:graduation/features/dashboard/widget/main_dashboard.dart';
 import 'package:graduation/shared/apptheme.dart';
 
-
 class PatientDashboard extends StatefulWidget {
   const PatientDashboard({super.key});
 

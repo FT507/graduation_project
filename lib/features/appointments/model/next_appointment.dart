@@ -27,18 +27,18 @@ class NextAppointment {
   });
 
   Map<String, dynamic> toJson() => {
-        'bookingId': bookingId,
-        'doctorCatalogId': doctorCatalogId,
-        'aboutDoctor': aboutDoctor,
-        'doctorName': doctorName,
-        'specialty': specialty,
-        'clinicName': clinicName,
-        'dateTimeLabel': dateTimeLabel,
-        'queueNumber': queueNumber,
-        'waitTimeLabel': waitTimeLabel,
-        'ticketId': ticketId,
-        'shortDateLabel': shortDateLabel,
-      };
+    'bookingId': bookingId,
+    'doctorCatalogId': doctorCatalogId,
+    'aboutDoctor': aboutDoctor,
+    'doctorName': doctorName,
+    'specialty': specialty,
+    'clinicName': clinicName,
+    'dateTimeLabel': dateTimeLabel,
+    'queueNumber': queueNumber,
+    'waitTimeLabel': waitTimeLabel,
+    'ticketId': ticketId,
+    'shortDateLabel': shortDateLabel,
+  };
 
   factory NextAppointment.fromJson(Map<String, dynamic> json) {
     final ticketId = json['ticketId'] as String;

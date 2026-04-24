@@ -19,9 +19,7 @@ class RecentListItem extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Card(
       color: Apptheme.background,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16)
-      ) ,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ListTile(
         leading: SizedBox(
           width: 48,

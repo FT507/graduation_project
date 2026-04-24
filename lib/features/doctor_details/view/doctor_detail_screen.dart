@@ -98,10 +98,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  doctor.name,
-                                  style: textTheme.titleMedium,
-                                ),
+                                Text(doctor.name, style: textTheme.titleMedium),
                                 Text(
                                   doctor.specialty,
                                   style: TextStyle(
@@ -117,8 +114,9 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                                         padding: EdgeInsets.all(3),
                                         decoration: BoxDecoration(
                                           color: Color(0xFFFFF8E6),
-                                          borderRadius:
-                                              BorderRadius.circular(16),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -130,8 +128,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                                             ),
                                             SizedBox(width: 4),
                                             Text(
-                                              doctor.rating
-                                                  .toStringAsFixed(1),
+                                              doctor.rating.toStringAsFixed(1),
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w500,
@@ -219,8 +216,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
             Spacer(),
             ElevatedButton(
               onPressed: () async {
-                final bookingId =
-                    'b_${DateTime.now().millisecondsSinceEpoch}';
+                final bookingId = 'b_${DateTime.now().millisecondsSinceEpoch}';
                 final ticketSuffix = 9000 + Random().nextInt(1000);
                 final appointment = NextAppointment(
                   bookingId: bookingId,

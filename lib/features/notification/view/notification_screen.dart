@@ -32,7 +32,7 @@ class NotificationScreen extends StatelessWidget {
             SizedBox(height: 8),
             Expanded(
               child: ListView.separated(
-                padding: EdgeInsets.only(right: 8 , left: 8),
+                padding: EdgeInsets.only(right: 8, left: 8),
                 itemBuilder: (_, index) => NotificationItem(),
                 separatorBuilder: (_, _) => SizedBox(height: 8),
                 itemCount: 1,

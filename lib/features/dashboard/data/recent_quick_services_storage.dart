@@ -14,10 +14,10 @@ class RecentQuickServiceEntry {
   });
 
   Map<String, dynamic> toJson() => {
-        'icon': icon,
-        'title': title,
-        'usedAt': usedAt.millisecondsSinceEpoch,
-      };
+    'icon': icon,
+    'title': title,
+    'usedAt': usedAt.millisecondsSinceEpoch,
+  };
 
   factory RecentQuickServiceEntry.fromJson(Map<String, dynamic> json) {
     return RecentQuickServiceEntry(
@@ -69,11 +69,7 @@ class RecentQuickServicesStorage {
     entries.removeWhere((e) => e.icon == icon && e.title == title);
     entries.insert(
       0,
-      RecentQuickServiceEntry(
-        icon: icon,
-        title: title,
-        usedAt: DateTime.now(),
-      ),
+      RecentQuickServiceEntry(icon: icon, title: title, usedAt: DateTime.now()),
     );
     while (entries.length > _maxItems) {
       entries.removeLast();

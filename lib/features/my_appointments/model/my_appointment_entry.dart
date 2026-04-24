@@ -22,12 +22,12 @@ class MyAppointmentEntry {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'doctorName': doctorName,
-        'specialty': specialty,
-        'isConfirmed': isConfirmed,
-        'at': at.toIso8601String(),
-      };
+    'id': id,
+    'doctorName': doctorName,
+    'specialty': specialty,
+    'isConfirmed': isConfirmed,
+    'at': at.toIso8601String(),
+  };
 
   factory MyAppointmentEntry.fromJson(Map<String, dynamic> json) {
     return MyAppointmentEntry(

@@ -47,14 +47,8 @@ class Apptheme {
         fontWeight: FontWeight.w400,
         color: textPrimary,
       ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        color: textSecondary,
-      ),
-      bodySmall: TextStyle(
-        fontSize: 12,
-        color: textSecondary,
-      ),
+      bodyMedium: TextStyle(fontSize: 14, color: textSecondary),
+      bodySmall: TextStyle(fontSize: 12, color: textSecondary),
     ),
 
     // ===== BUTTON =====
@@ -66,10 +60,7 @@ class Apptheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
-        textStyle: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
+        textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       ),
     ),
 

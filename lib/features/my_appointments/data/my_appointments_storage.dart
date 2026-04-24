@@ -27,18 +27,14 @@ class MyAppointmentsStorage {
         doctorName: 'Dr. Sarah El-Menshawy',
         specialty: 'Pediatric Specialist',
         isConfirmed: true,
-        at: today
-            .add(const Duration(days: 2))
-            .add(const Duration(hours: 11)),
+        at: today.add(const Duration(days: 2)).add(const Duration(hours: 11)),
       ),
       MyAppointmentEntry(
         id: 'a3',
         doctorName: 'Dr. Hany Shaker',
         specialty: 'Orthopedic Consultant',
         isConfirmed: false,
-        at: today
-            .add(const Duration(days: 4))
-            .add(const Duration(hours: 20)),
+        at: today.add(const Duration(days: 4)).add(const Duration(hours: 20)),
       ),
     ];
   }
@@ -53,7 +49,11 @@ class MyAppointmentsStorage {
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       entries.value = decoded
-          .map((e) => MyAppointmentEntry.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+            (e) => MyAppointmentEntry.fromJson(
+              Map<String, dynamic>.from(e as Map),
+            ),
+          )
           .toList();
     } catch (_) {
       await _persist(_defaultList());
@@ -75,8 +75,7 @@ class MyAppointmentsStorage {
   }
 
   static Future<void> remove(String id) async {
-    final next =
-        entries.value.where((e) => e.id != id).toList(growable: false);
+    final next = entries.value.where((e) => e.id != id).toList(growable: false);
     await _persist(next);
     final dash = NextAppointmentStorage.current.value;
     if (dash != null && dash.bookingId == id) {

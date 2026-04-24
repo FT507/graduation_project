@@ -5,10 +5,7 @@ import 'package:graduation/features/doctor_details/view/doctor_detail_screen.dar
 class DoctorCardItem extends StatelessWidget {
   final BookableDoctor doctor;
 
-  const DoctorCardItem({
-    super.key,
-    required this.doctor,
-  });
+  const DoctorCardItem({super.key, required this.doctor});
 
   @override
   Widget build(BuildContext context) {
@@ -120,10 +117,7 @@ class DoctorCardItem extends StatelessWidget {
                         SizedBox(width: 4),
                         Text(
                           doctor.cardTimeLabel,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.black87,
-                          ),
+                          style: TextStyle(fontSize: 14, color: Colors.black87),
                         ),
                       ],
                     ),
@@ -141,19 +135,13 @@ class DoctorCardItem extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Color(0xFF1A8BE0),
                     foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 28,
-                      vertical: 14,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 28, vertical: 14),
                     shape: StadiumBorder(),
                     elevation: 0,
                   ),
                   child: Text(
                     'Book Now',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
                   ),
                 ),
               ],

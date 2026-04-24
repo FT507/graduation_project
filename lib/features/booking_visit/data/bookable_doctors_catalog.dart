@@ -92,7 +92,9 @@ class BookableDoctorsCatalog {
         rating: 4.85,
         experienceLabel: '14 Years\nExperience',
         cardTimeLabel: '4:45 PM',
-        appointmentAt: today.add(const Duration(days: 3, hours: 16, minutes: 45)),
+        appointmentAt: today.add(
+          const Duration(days: 3, hours: 16, minutes: 45),
+        ),
         availableDateLabel: 'Available at May 27',
         detailTimeLabel: '4:45 PM',
         dashboardDateTimeLabel: 'May 27 - 4:45 PM',
