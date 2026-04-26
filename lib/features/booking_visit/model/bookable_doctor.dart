@@ -1,4 +1,11 @@
-import 'package:graduation/features/appointments/model/next_appointment.dart';
+import 'package:graduation/features/appointments_ticket/model/next_appointment.dart';
+
+class DoctorScheduleOption {
+  final DateTime date;
+  final String startTimeLabel;
+
+  const DoctorScheduleOption({required this.date, required this.startTimeLabel});
+}
 
 /// Doctor shown on booking list and passed into [DoctorDetailScreen].
 class BookableDoctor {
@@ -16,8 +23,9 @@ class BookableDoctor {
   final String detailTimeLabel;
   final String dashboardDateTimeLabel;
   final String ticketShortDate;
+  final List<DoctorScheduleOption> schedules;
 
-  const BookableDoctor({
+  BookableDoctor({
     required this.id,
     required this.name,
     required this.specialty,
@@ -32,7 +40,8 @@ class BookableDoctor {
     required this.detailTimeLabel,
     required this.dashboardDateTimeLabel,
     required this.ticketShortDate,
-  });
+    List<DoctorScheduleOption>? schedules,
+  }) : schedules = schedules ?? const [];
 
   /// Re-open details from dashboard when we only have a saved [NextAppointment].
   factory BookableDoctor.fromNextAppointment(NextAppointment n) {
@@ -53,6 +62,7 @@ class BookableDoctor {
       detailTimeLabel: '7:00 PM',
       dashboardDateTimeLabel: n.dateTimeLabel,
       ticketShortDate: n.shortDateLabel,
+      schedules: const [],
     );
   }
 }

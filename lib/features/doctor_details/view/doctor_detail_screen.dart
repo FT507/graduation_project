@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:graduation/features/appointments/data/next_appointment_storage.dart';
-import 'package:graduation/features/appointments/model/next_appointment.dart';
-import 'package:graduation/features/appointments/view/appointment_ticket_screen.dart';
+import 'package:graduation/features/appointments_ticket/data/next_appointment_storage.dart';
+import 'package:graduation/features/appointments_ticket/model/next_appointment.dart';
+import 'package:graduation/features/appointments_ticket/view/appointment_ticket_screen.dart';
 import 'package:graduation/features/booking_visit/model/bookable_doctor.dart';
 import 'package:graduation/features/doctor_details/widget/date_item.dart';
 import 'package:graduation/features/my_appointments/data/my_appointments_storage.dart';
@@ -22,6 +22,45 @@ class DoctorDetailScreen extends StatefulWidget {
 
 class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
   BookableDoctor get doctor => widget.doctor;
+  int selectedDateIndex = 0;
+  List<DoctorScheduleOption> get _availableSchedules =>
+      doctor.schedules.isEmpty
+      ? [
+          DoctorScheduleOption(
+            date: doctor.appointmentAt,
+            startTimeLabel: doctor.detailTimeLabel,
+          ),
+        ]
+      : doctor.schedules;
+
+  DoctorScheduleOption get _selectedSchedule {
+    final maxIndex = _availableSchedules.length - 1;
+    final safeIndex = selectedDateIndex.clamp(0, maxIndex);
+    return _availableSchedules[safeIndex];
+  }
+
+  String _monthShort(int month) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return months[month - 1];
+  }
+
+  String _weekdayShort(int weekday) {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return days[weekday - 1];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -192,10 +231,19 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
               height: 90,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                itemBuilder: (_, index) =>
-                    SizedBox(width: 70, height: 70, child: DateItem()),
+                itemBuilder: (_, index) => SizedBox(
+                  width: 70,
+                  height: 70,
+                  child: DateItem(
+                    isSelected: selectedDateIndex == index,
+                    onTap: () => setState(() => selectedDateIndex = index),
+                    dayLabel: _weekdayShort(_availableSchedules[index].date.weekday),
+                    dayNumber: _availableSchedules[index].date.day.toString(),
+                    monthLabel: _monthShort(_availableSchedules[index].date.month),
+                  ),
+                ),
                 separatorBuilder: (_, _) => SizedBox(width: 16),
-                itemCount: 15,
+                itemCount: _availableSchedules.length,
               ),
             ),
             SizedBox(height: 8),
@@ -203,14 +251,14 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  doctor.availableDateLabel,
+                  'Available at ${_monthShort(_selectedSchedule.date.month)} ${_selectedSchedule.date.day}',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: Apptheme.textSecondary,
                   ),
                 ),
-                Text(doctor.detailTimeLabel, style: textTheme.labelLarge),
+                Text(_selectedSchedule.startTimeLabel, style: textTheme.labelLarge),
               ],
             ),
             Spacer(),
@@ -225,11 +273,13 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                   doctorName: doctor.name,
                   specialty: doctor.specialty,
                   clinicName: doctor.clinicName,
-                  dateTimeLabel: doctor.dashboardDateTimeLabel,
+                  dateTimeLabel:
+                      '${_monthShort(_selectedSchedule.date.month)} ${_selectedSchedule.date.day} - ${_selectedSchedule.startTimeLabel}',
                   queueNumber: '7',
                   waitTimeLabel: '25 mins',
                   ticketId: 'HOS-$ticketSuffix',
-                  shortDateLabel: doctor.ticketShortDate,
+                  shortDateLabel:
+                      '${_monthShort(_selectedSchedule.date.month)} ${_selectedSchedule.date.day}, ${_selectedSchedule.date.year}',
                 );
                 await NextAppointmentStorage.save(appointment);
                 await MyAppointmentsStorage.add(
@@ -238,7 +288,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                     doctorName: doctor.name,
                     specialty: doctor.specialty,
                     isConfirmed: true,
-                    at: doctor.appointmentAt,
+                    at: _selectedSchedule.date,
                   ),
                 );
                 if (!context.mounted) return;

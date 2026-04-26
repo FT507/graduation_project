@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graduation/features/appointments/model/next_appointment.dart';
+import 'package:graduation/features/appointments_ticket/model/next_appointment.dart';
 import 'package:graduation/shared/apptheme.dart';
 
 class AppointmentTicketScreen extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:graduation/features/appointments/model/next_appointment.dart';
+import 'package:graduation/features/appointments_ticket/model/next_appointment.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NextAppointmentStorage {

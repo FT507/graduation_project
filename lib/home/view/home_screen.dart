@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:graduation/core/api/api_services.dart';
 import 'package:graduation/features/auth/view/login.dart';
+import 'package:graduation/features/booking_visit/model/doctors_response/doctors_response.dart';
 import 'package:graduation/home/data/model/home_screen_model.dart';
 import 'package:graduation/shared/apptheme.dart';
 
@@ -23,9 +25,14 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class AlShifaHomeScreen extends StatelessWidget {
+class AlShifaHomeScreen extends StatefulWidget {
   AlShifaHomeScreen({super.key});
 
+  @override
+  State<AlShifaHomeScreen> createState() => _AlShifaHomeScreenState();
+}
+
+class _AlShifaHomeScreenState extends State<AlShifaHomeScreen> {
   HomeScreenModel homeScreenModel = HomeScreenModel(
     hosptialname: 'Al-Shifa',
     phone: "010 0000 0000 ",
@@ -35,6 +42,13 @@ class AlShifaHomeScreen extends StatelessWidget {
     doctorNumbers: 150,
     beds: 500,
   );
+  late Future<List<DoctorsResponse>> _doctorsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _doctorsFuture = ApiServices().getAllDoctors();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,26 +139,78 @@ class AlShifaHomeScreen extends StatelessWidget {
   }
 
   Widget _buildStatsRow(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      child: SingleChildScrollView(
+    return FutureBuilder<List<DoctorsResponse>>(
+      future: _doctorsFuture,
+      builder: (context, snapshot) {
+        final doctorsCount =
+            snapshot.data?.length ?? homeScreenModel.doctorNumbers;
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildStatItem('Symbol4', 'Emergency', '24 Hours'),
+                _buildStatItem('Symbol2', 'Doctor', '+$doctorsCount Doctors'),
+                _buildStatItem(
+                  'Symbol3',
+                  'Capacity',
+                  '${homeScreenModel.beds} Beds',
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _reloadDoctors() async {
+    setState(() {
+      _doctorsFuture = ApiServices().getAllDoctors();
+    });
+  }
+
+  String _doctorName(DoctorsResponse doctor) {
+    return doctor.fullName ?? doctor.name ?? 'Unknown Doctor';
+  }
+
+  String _doctorSpecialty(DoctorsResponse doctor) {
+    return doctor.specializationDetail ?? 'General Practice';
+  }
+
+  Widget _buildDoctorAvatar(DoctorsResponse doctor) {
+    final imageUrl = doctor.picture;
+    if (imageUrl != null && imageUrl.trim().isNotEmpty) {
+      return CircleAvatar(
+        radius: 40,
+        backgroundColor: Apptheme.background,
+        backgroundImage: NetworkImage(imageUrl),
+      );
+    }
+    return const CircleAvatar(
+      radius: 40,
+      backgroundColor: Apptheme.background,
+      child: Icon(Icons.person, size: 40, color: Apptheme.primary),
+    );
+  }
+
+  Widget _buildDoctorsContent(List<DoctorsResponse> doctors) {
+    if (doctors.isEmpty) {
+      return const SizedBox(
+        height: 130,
+        child: Center(child: Text('No doctors available')),
+      );
+    }
+
+    return SizedBox(
+      height: 130,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildStatItem('Symbol4', 'Emergency', '24 Hours'),
-            _buildStatItem(
-              'Symbol2',
-              'Doctor',
-              '+${homeScreenModel.doctorNumbers} Doctors',
-            ),
-            _buildStatItem(
-              'Symbol3',
-              'Capacity',
-              '${homeScreenModel.beds} Beds',
-            ),
-          ],
-        ),
+        itemCount: doctors.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 16),
+        itemBuilder: (context, i) => _buildDoctorCard(doctors[i]),
       ),
     );
   }
@@ -186,12 +252,6 @@ class AlShifaHomeScreen extends StatelessWidget {
   }
 
   Widget _buildDoctorsSection(BuildContext context) {
-    final doctors = <Map<String, String>>[
-      {'name': 'name', 'specialty': 'specialty', 'image': ''},
-      {'name': 'name', 'specialty': 'specialty', 'image': ''},
-      {'name': 'name', 'specialty': 'specialty', 'image': ''},
-    ];
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -199,15 +259,30 @@ class AlShifaHomeScreen extends StatelessWidget {
         children: [
           _buildSectionHeader('Our Doctors'),
           const SizedBox(height: 12),
-          SizedBox(
-            height: 130,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: doctors.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 16),
-              itemBuilder: (context, i) =>
-                  _buildDoctorCard(homeScreenModel.doctors[i]),
-            ),
+          FutureBuilder<List<DoctorsResponse>>(
+            future: _doctorsFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox(
+                  height: 130,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+
+              if (snapshot.hasError) {
+                return SizedBox(
+                  height: 130,
+                  child: Center(
+                    child: ElevatedButton(
+                      onPressed: _reloadDoctors,
+                      child: const Text('Retry loading doctors'),
+                    ),
+                  ),
+                );
+              }
+
+              return _buildDoctorsContent(snapshot.data ?? const []);
+            },
           ),
           const SizedBox(height: 20),
         ],
@@ -215,23 +290,17 @@ class AlShifaHomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDoctorCard(Map<String, String> doctor) {
+  Widget _buildDoctorCard(DoctorsResponse doctor) {
     return Column(
       children: [
-        CircleAvatar(
-          radius: 40,
-          backgroundColor: Apptheme.background,
-          // لو عندك صورة:
-          // backgroundImage: AssetImage(doctor['image']!),
-          child: const Icon(Icons.person, size: 40, color: Apptheme.primary),
-        ),
+        _buildDoctorAvatar(doctor),
         const SizedBox(height: 6),
         Text(
-          doctor['name'] ?? '',
+          _doctorName(doctor),
           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
         Text(
-          doctor['specialty'] ?? '',
+          _doctorSpecialty(doctor),
           style: const TextStyle(fontSize: 11, color: Apptheme.textSecondary),
         ),
       ],

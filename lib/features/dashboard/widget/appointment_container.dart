@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:graduation/features/appointments/data/next_appointment_storage.dart';
-import 'package:graduation/features/appointments/model/next_appointment.dart';
+import 'package:graduation/features/appointments_ticket/data/next_appointment_storage.dart';
+import 'package:graduation/features/appointments_ticket/model/next_appointment.dart';
 import 'package:graduation/features/booking_visit/data/bookable_doctors_catalog.dart';
 import 'package:graduation/features/booking_visit/model/bookable_doctor.dart';
 import 'package:graduation/features/doctor_details/view/doctor_detail_screen.dart';
